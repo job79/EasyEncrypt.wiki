@@ -1,7 +1,5 @@
-```cs
 using System;
 using System.Security.Cryptography;
-using System.Text;
 using HenkEncrypt;
 
 namespace HenkEncryptExample
@@ -16,7 +14,7 @@ namespace HenkEncryptExample
             string Salt = Console.ReadLine();
 
             /* Encryption
-             * Encrypt a string/byte[] with HenkEncrypt
+             * Encrypt a file with HenkEncrypt
             Encrypt(SymmetricAlgorithm Algorithm, string InputPath, string OutputPath, string Password, string Salt = "HenkEncryptSalt", int Iterations = 10000, int KeySize = 0, int BufferSize = 1048576)
             Encrypt(SymmetricAlgorithm Algorithm, string InputPath, string OutputPath, byte[] Key, int BufferSize = 1048576)
              */
@@ -38,6 +36,13 @@ namespace HenkEncryptExample
 
             //Encrypt file.
             FileEncryption.Encrypt(Aes.Create(), FileIn, FileOut, Password, Salt);
+
+            /* Decryption
+             * Decrypt a file with HenkEncrypt.
+            Decrypt(SymmetricAlgorithm Algorithm, string InputPath, string OutputPath, string Password, string Salt = "HenkEncryptSalt", int Iterations = 10000, int KeySize = 0, int BufferSize = 1048576)
+            Decrypt(SymmetricAlgorithm Algorithm, string InputPath, string OutputPath, byte[] Key, int BufferSize = 1048576)
+             */
+             //Example:
 
             //Decrypt file.
             FileEncryption.Decrypt(Aes.Create(), FileOut, FileIn, Password, Salt);
