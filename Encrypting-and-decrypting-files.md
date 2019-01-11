@@ -49,6 +49,7 @@ namespace HenkEncryptExample
             FileEncryption.Decrypt(Aes.Create(), FileOut, FileIn, Password, Salt);
 
             //!~NOTE, FILES ARE NOT COMPLETE GONE WITH FILE.DELETE(). YOU SHOULD NOT DO THAT.~!
+            //!~Read this for more information: https://www.howtogeek.com/125521/htg-explains-why-deleted-files-can-be-recovered-and-how-you-can-prevent-it/ ~!
         }
     }
 }
