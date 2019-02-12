@@ -4,6 +4,8 @@
 ### Example of encrypting a string with Aes encryption:
 ```cs
 string EncryptedString = new Encryption(Aes.Create(), PASSWORD, SALT).Encrypt(INPUT);
+string EncryptedString = new Encryption(Aes.Create(), KEYSIZE, PASSWORD, SALT).Encrypt(INPUT);
+
 ```
 
 ### Example of decrypting a string with Aes encryption:
@@ -36,6 +38,26 @@ EncryptedString = EasyEncryption.Encrypt(INPUT);
 DecryptedString = EasyEncryption.Decrypt(ENCRYPTEDINPUT);
 ```
 
+### Encrypting with an already created key:
+```cs
+Encryption EasyEncryption = new Encryption(Aes.Create(), Encryption.CreateKey(KEYSIZE, PASSWORD, SALT));
+Encryption EasyEncryption = new Encryption(Aes.Create(), Encryption.CreateKey(ALGORITHM, PASSWORD, SALT));
+```
+
+## File encryption
+The fileEncryption class constructors are the same as the constructors for the Encryption class.
+
+## Example of encrypting decrypting a file:
+```cs
+FileEncryption EaseEncryption = new FileEncryption(Aes.Create(),PASSWORD,SALT);
+EaseEncryption.Encrypt(INPUTFILE1,OUTPUTFILE1);
+EaseEncryption.Encrypt(INPUTFILE2, OUTPUTFILE2);
+```
+INPUTFILE1 is the location of the file to encrypt.
+OUTPUTFILE1 is the location where to save the encrypted file.
+
+INPUTFILE2 is the location of the encrypted file.
+OUTPUTFILE2 is the location where to save the decrypted file.
 
 ## Overloads of all functions:
 ### Overloads of the constructor:
