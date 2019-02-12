@@ -37,7 +37,7 @@ DecryptedString = EasyEncryption.Decrypt(ENCRYPTEDINPUT);
 ```
 
 
-##Overloads of all functions:
+## Overloads of all functions:
 ### Overloads of the constructor:
 ```cs
 Encryption(SymmetricAlgorithm Algorithm)
