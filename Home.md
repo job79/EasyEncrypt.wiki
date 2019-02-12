@@ -91,6 +91,6 @@ byte[] Decrypt(byte[] Data)
 ```
 Overloads of the FileEncryption class:
 ```cs
-Encrypt(string InputFile, string OutputFile, int BufferSize = 1048576)//BufferSize  = 1MB
-Decrypt(string InputFile, string OutputFile, int BufferSize = 1048576)//BufferSize  = 1MB
+Encrypt(string InputFile, string OutputFile, int BufferSize = 1048576)
+Decrypt(string InputFile, string OutputFile, int BufferSize = 1048576)
 ```
