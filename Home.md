@@ -1,7 +1,6 @@
 Welcome to the EasyEncrypt wiki!
 First download the nuget package and inport the namespace "EasyEncrypt".
 
-### Encrypting strings/byte arrays.
 Example of encrypting a string with Aes encryption:
 ```cs
 string EncryptedString = new Encryption(Aes.Create(), PASSWORD, SALT).Encrypt(INPUT);
