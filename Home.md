@@ -1,5 +1,5 @@
 ### Welcome to the EasyEncrypt wiki!
-### First download the nuget package and inport the namespace "EasyEncrypt".
+First download the nuget package and inport the namespace "EasyEncrypt".
 
 ### Examples of encrypting/decrypting a string or byte[]
 Example of encrypting a string with Aes encryption:
