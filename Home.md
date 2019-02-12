@@ -1,1 +1,67 @@
-Welcome to the HenkEncrypt wiki!
+## Welcome to the EasyEncrypt wiki!
+### First download the nuget package and inport the namespace "EasyEncrypt".
+
+### Example of encrypting a string with Aes encryption:
+```cs
+string EncryptedString = new Encryption(Aes.Create(), PASSWORD, SALT).Encrypt(INPUT);
+```
+
+### Example of decrypting a string with Aes encryption:
+```cs
+string DecryptedString = new Encryption(Aes.Create(), PASSWORD, SALT).Decrypt(ENCRYPTED_INPUT);
+```
+
+### Example of doing this with the other algorithms:
+```cs
+EncryptedString = new Encryption(TripleDES.Create(), PASSWORD, SALT).Encrypt(INPUT);
+DecryptedString = new Encryption(TripleDES.Create(), PASSWORD, SALT).Decrypt(ENCRYPTEDINPUT);
+
+EncryptedString = new Encryption(DES.Create(), PASSWORD, SALT).Encrypt(INPUT);
+DecryptedString = new Encryption(DES.Create(), PASSWORD, SALT).Decrypt(ENCRYPTEDINPUT);
+
+EncryptedString = new Encryption(RC2.Create(), PASSWORD, SALT).Encrypt(INPUT);
+DecryptedString = new Encryption(RC2.Create(), PASSWORD, SALT).Decrypt(ENCRYPTEDINPUT);
+
+EncryptedString = new Encryption(Rijndael.Create(), PASSWORD, SALT).Encrypt(INPUT);
+DecryptedString = new Encryption(Rijndael.Create(), PASSWORD, SALT).Decrypt(ENCRYPTEDINPUT);
+```
+
+### Encrypting with an already configured algorithm:
+```cs
+SymmetricAlgorithm Algorithm = Aes.Create();
+Algorithm.Key = Encryption.CreateKey(Algorithm,PASSWORD,SALT);
+Encryption EasyEncryption = new Encryption(Algorithm);
+
+EncryptedString = EasyEncryption.Encrypt(INPUT);
+DecryptedString = EasyEncryption.Decrypt(ENCRYPTEDINPUT);
+```
+
+
+##Overloads of all functions:
+### Overloads of the constructor:
+```cs
+Encryption(SymmetricAlgorithm Algorithm)
+Encryption(SymmetricAlgorithm Algorithm, byte[] Key)
+Encryption(SymmetricAlgorithm Algorithm, string Password, string Salt, int Iterations = 10000)
+Encryption(SymmetricAlgorithm Algorithm, int KeySize, string Password, string Salt, int Iterations = 10000)
+```
+### Overloads of the CreateKey method(NOTE, THIS METHOD IS STATIC):
+```cs
+static byte[] CreateKey(int KeySize, string Password, string Salt, int Iterations = 10000)
+static byte[] CreateKey(SymmetricAlgorithm Algorithm, string Password, string Salt, int Iterations = 10000)
+```
+### Overloads of the Encryption class:
+```cs
+string Encrypt(string Text)
+string Encrypt(string Text, Encoding Encoder)
+byte[] Encrypt(byte[] Data)
+
+string Decrypt(string Text)
+string Decrypt(string Text, Encoding Encoder)
+byte[] Decrypt(byte[] Data)
+```
+### Overloads of the FileEncryption class:
+```cs
+Encrypt(string InputFile, string OutputFile, int BufferSize = 1048576)
+Decrypt(string InputFile, string OutputFile, int BufferSize = 1048576)
+```
