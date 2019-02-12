@@ -66,7 +66,7 @@ OUTPUTFILE1 is the location where to save the encrypted file.
 INPUTFILE2 is the location of the encrypted file.
 OUTPUTFILE2 is the location where to save the decrypted file.
 
-### Overloads of all functions:
+### Overloads of all functions
 Overloads of the constructor:
 ```cs
 Encryption(SymmetricAlgorithm Algorithm)
