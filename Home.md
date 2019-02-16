@@ -85,7 +85,7 @@ Overloads of the CreateKey method(NOTE, THIS METHOD IS STATIC):
 static byte[] CreateKey(int KeySize, string Password, string Salt, int Iterations = 10000)
 static byte[] CreateKey(SymmetricAlgorithm Algorithm, string Password, string Salt, int Iterations = 10000)
 ```
-Overloads of the Encryption class:
+Overloads of the Encryption functions:
 ```cs
 string Encrypt(string Text)
 string Encrypt(string Text, Encoding Encoder)
@@ -95,7 +95,7 @@ string Decrypt(string Text)
 string Decrypt(string Text, Encoding Encoder)
 byte[] Decrypt(byte[] Data)
 ```
-Overloads of the FileEncryption class:
+Overloads of the FileEncryption functions:
 ```cs
 Encrypt(string InputFile, string OutputFile, int BufferSize = 1048576)
 Decrypt(string InputFile, string OutputFile, int BufferSize = 1048576)
