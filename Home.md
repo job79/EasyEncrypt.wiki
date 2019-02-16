@@ -35,16 +35,16 @@ Encryption EasyEncryption = new Encryption(Aes.Create(), Encryption.CreateKey(AL
 Example of doing this with the other algorithms:
 ```cs
 EncryptedString = new Encryption(TripleDES.Create(), PASSWORD, SALT).Encrypt(INPUT);
-DecryptedString = new Encryption(TripleDES.Create(), PASSWORD, SALT).Decrypt(ENCRYPTEDINPUT);
+DecryptedString = new Encryption(TripleDES.Create(), PASSWORD, SALT).Decrypt(ENCRYPTED_INPUT);
 
 EncryptedString = new Encryption(DES.Create(), PASSWORD, SALT).Encrypt(INPUT);
-DecryptedString = new Encryption(DES.Create(), PASSWORD, SALT).Decrypt(ENCRYPTEDINPUT);
+DecryptedString = new Encryption(DES.Create(), PASSWORD, SALT).Decrypt(ENCRYPTED_INPUT);
 
 EncryptedString = new Encryption(RC2.Create(), PASSWORD, SALT).Encrypt(INPUT);
-DecryptedString = new Encryption(RC2.Create(), PASSWORD, SALT).Decrypt(ENCRYPTEDINPUT);
+DecryptedString = new Encryption(RC2.Create(), PASSWORD, SALT).Decrypt(ENCRYPTED_INPUT);
 
 EncryptedString = new Encryption(Rijndael.Create(), PASSWORD, SALT).Encrypt(INPUT);
-DecryptedString = new Encryption(Rijndael.Create(), PASSWORD, SALT).Decrypt(ENCRYPTEDINPUT);
+DecryptedString = new Encryption(Rijndael.Create(), PASSWORD, SALT).Decrypt(ENCRYPTED_INPUT);
 ```
 
 Encrypting with an already configured algorithm:
@@ -54,7 +54,7 @@ Algorithm.Key = Encryption.CreateKey(Algorithm,PASSWORD,SALT);
 Encryption EasyEncryption = new Encryption(Algorithm);
 
 EncryptedString = EasyEncryption.Encrypt(INPUT);
-DecryptedString = EasyEncryption.Decrypt(ENCRYPTEDINPUT);
+DecryptedString = EasyEncryption.Decrypt(ENCRYPTED_INPUT);
 ```
 
 ### File encryption.
