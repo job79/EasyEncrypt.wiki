@@ -11,7 +11,9 @@ string EncryptedString = new Encryption(Aes.Create(), KEYSIZE, PASSWORD, SALT).E
 string EncryptedString = new Encryption(Aes.Create(), PASSWORD, SALT).Encrypt(INPUT, Encoding.Unicode);//3
 ```
 PASSWORD is the password used to create the key.
+
 SALT is used for making the generated key more random.
+
 KEYSIZE is the size of the key in bits. Example 1 takes the keysize from the algorithm.
 In example 3 we using Unicode for decoding the string instead of UTF8(Default).
 
