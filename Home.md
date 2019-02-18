@@ -32,7 +32,7 @@ Encryption EasyEncryption = new Encryption(Aes.Create(), Encryption.CreateKey(KE
 Encryption EasyEncryption = new Encryption(Aes.Create(), Encryption.CreateKey(ALGORITHM, PASSWORD, SALT));
 ```
 
-Example of doing this with the other algorithms:
+Example of encrypting/decrypting with the other algorithms:
 ```cs
 EncryptedString = new Encryption(TripleDES.Create(), PASSWORD, SALT).Encrypt(INPUT);
 DecryptedString = new Encryption(TripleDES.Create(), PASSWORD, SALT).Decrypt(ENCRYPTED_INPUT);
