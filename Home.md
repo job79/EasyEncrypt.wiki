@@ -96,9 +96,13 @@ byte[] Encrypt(byte[] Data)
 string Decrypt(string Text)
 string Decrypt(string Text, Encoding Encoder)
 byte[] Decrypt(byte[] Data)
+
+byte[] GetKey()
 ```
 Overloads of the FileEncryption functions:
 ```cs
 Encrypt(string InputFile, string OutputFile, int BufferSize = 1048576)
 Decrypt(string InputFile, string OutputFile, int BufferSize = 1048576)
+
+byte[] GetKey()
 ```
