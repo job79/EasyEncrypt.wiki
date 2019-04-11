@@ -4,13 +4,13 @@ First download the [nuget package](https://www.nuget.org/packages/EasyEncrypt/) 
 ### Getting started
 Example of encrypting a string or byte[] with Aes encryption:
 ```cs
-string encryptedString = new Encryption(Aes.Create(), Password, Salt).Encrypt(INPUT);//1
-string encryptedString = new Encryption(Aes.Create(), Keysize, Password, Salt).Encrypt(INPUT);//2
+string encryptedString = new Encryption(Aes.Create(), Password, Salt).Encrypt(Input);//1
+string encryptedString = new Encryption(Aes.Create(), Keysize, Password, Salt).Encrypt(Input);//2
 
 //Doesn't work with a byte[]
-string EncryptedString = new Encryption(Aes.Create(), PASSWORD, SALT).Encrypt(INPUT, Encoding.Unicode);//3
+string EncryptedString = new Encryption(Aes.Create(), Password, Salt).Encrypt(Input, Encoding.Unicode);//3
 ```
-Passwordis the password used to create the key.
+Password is the password used to create the key.
 
 Salt is used for making the generated key more random.
 
@@ -19,13 +19,13 @@ In example 3 we use Unicode for decoding the string instead of UTF8(Default).
 
 Example of decrypting a string or byte[] with Aes encryption:
 ```cs
-string decryptedString = new Encryption(Aes.Create(), Password, Salt).Decrypt(ENCRYPTED_INPUT);//1
-string decryptedString = new Encryption(Aes.Create(), Keysize, Password, Salt).Decrypt(ENCRYPTED_INPUT);//2
+string decryptedString = new Encryption(Aes.Create(), Password, Salt).Decrypt(EncryptedInput);//1
+string decryptedString = new Encryption(Aes.Create(), Keysize, Password, Salt).Decrypt(EncryptedInput);//2
 
 //Doesn't work with a byte[]
-string decryptedString = new Encryption(Aes.Create(), Password, Salt).Decrypt(ENCRYPTED_INPUT,Encoding.Unicode);//3
+string decryptedString = new Encryption(Aes.Create(), Password, Salt).Decrypt(EncryptedInput, Encoding.Unicode);//3
 ```
-When decrypting the Password, Salt and Keysize need to be the same for generating the same key.
+When decrypting, the Password Salt and Keysize need to be the same for generating the same key.
 
 ### More advanced
 Encrypting with an already created key:
@@ -45,8 +45,8 @@ decryptedString = new Encryption(DES.Create(), Password, Salt).Decrypt(EnryptedI
 encryptedString = new Encryption(RC2.Create(), Password, Salt).Encrypt(Input);
 decryptedString = new Encryption(RC2.Create(), Password, Salt).Decrypt(EnryptedInput);
 
-EncryptedString = new Encryption(Rijndael.Create(), Password, Salt).Encrypt(Input);
-DecryptedString = new Encryption(Rijndael.Create(), Password, Salt).Decrypt(EnryptedInput);
+encryptedString = new Encryption(Rijndael.Create(), Password, Salt).Encrypt(Input);
+decryptedString = new Encryption(Rijndael.Create(), Password, Salt).Decrypt(EnryptedInput);
 ```
 
 Encrypting with an already configured algorithm:
