@@ -7,29 +7,36 @@ Example of encrypting a string or byte[] with Aes encryption:
 string encryptedString = new Encryption(Aes.Create(), Password, Salt).Encrypt(Input);//1
 string encryptedString = new Encryption(Aes.Create(), Keysize, Password, Salt).Encrypt(Input);//2
 
-//Doesn't work with a byte[]
-string EncryptedString = new Encryption(Aes.Create(), Password, Salt).Encrypt(Input, Encoding.Unicode);//3
+byte[] encryptedByteArray = new Encryption(Aes.Create(), Password, Salt).Encrypt(Input);//3
+byte[] encryptedByteArray = new Encryption(Aes.Create(), Keysize, Password, Salt).Encrypt(Input);//4
+
+//Only avaible for a string.
+string EncryptedString = new Encryption(Aes.Create(), Password, Salt).Encrypt(Input, Encoding.Unicode);//5
 ```
 Password is the password used to create the key.
 
 Salt is used for making the generated key more random.
 
-Keysize is the size of the key in bits. Example 1 takes the keysize for the algorithm.
-In example 3 we use Unicode for decoding the string instead of UTF8(Default).
+Keysize is the size of the key in bits. Example 1 detects the best keysize for the passed algorithm.
+In example 5 we use Unicode for decoding the string instead of UTF8(Default).
 
 Example of decrypting a string or byte[] with Aes encryption:
 ```cs
 string decryptedString = new Encryption(Aes.Create(), Password, Salt).Decrypt(EncryptedInput);//1
 string decryptedString = new Encryption(Aes.Create(), Keysize, Password, Salt).Decrypt(EncryptedInput);//2
 
-//Doesn't work with a byte[]
-string decryptedString = new Encryption(Aes.Create(), Password, Salt).Decrypt(EncryptedInput, Encoding.Unicode);//3
+byte[] decryptedString = new Encryption(Aes.Create(), Password, Salt).Decrypt(EncryptedInput);//3
+byte[] decryptedString = new Encryption(Aes.Create(), Keysize, Password, Salt).Decrypt(EncryptedInput);//4
+
+//Only avaible for a string.
+string decryptedString = new Encryption(Aes.Create(), Password, Salt).Decrypt(EncryptedInput, Encoding.Unicode);//5
 ```
 When decrypting, the Password Salt and Keysize need to be the same for generating the same key.
 
 ### More advanced
 Encrypting with an already created key:
 ```cs
+Encryption easyEncryption = new Encryption(Aes.Create(), Key);
 Encryption easyEncryption = new Encryption(Aes.Create(), Encryption.CreateKey(Keysize, Password, Salt));
 Encryption easyEncryption = new Encryption(Aes.Create(), Encryption.CreateKey(Algorithm, Password, Salt));
 ```
